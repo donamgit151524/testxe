@@ -1,32 +1,29 @@
 joy_node:
   ros__parameters:
+    # Nếu tay cầm của bạn là /dev/input/js1, hãy đổi số 0 dưới đây thành 1
     device_id: 0
     deadzone: 0.05
     autorepeat_rate: 20.0
 
-teleop_node:
+teleop_twist_joy_node:
   ros__parameters:
-
-    # Information for TwistStamped header
-    publish_stamped_twist: false
-    frame: 'base_link'
-    
-    # Axis mappings
-    axis_linear:  # Left thumb stick vertical
+    # 1 cho trục Y bên trái (tiến/lùi)
+    axis_linear:
       x: 1
     scale_linear:
-      x: -0.5
-    scale_linear_turbo:
-      x: -1.0
+      x: 0.5   # Tốc độ tiến/lùi tối đa (m/s)
 
-    axis_angular:  # Left thumb stick horizontal
+    # 0 cho trục X bên trái (xoay trái/phải)
+    axis_angular:
       yaw: 0
     scale_angular:
-      yaw: -0.5
-    scale_angular_turbo:
-      yaw: -1.0
+      yaw: 1.0 # Tốc độ xoay tối đa (rad/s)
 
-    # Button Mappings
-    require_enable_button: false
-    enable_button: 6  # Left shoulder button
-    enable_turbo_button: 7  # Right shoulder button
+    # Nút số 4 (Thường là nút L1/LB trên tay PS/Xbox)
+    # BẮT BUỘC phải giữ nút này thì xe mới chạy, thả ra là phanh gấp.
+    enable_button: 4  
+
+    # Nút số 5 (Thường là R1/RB) - Chế độ lái nhanh (Turbo)
+    enable_turbo_button: 5
+    scale_linear_turbo:
+      x: 1.0   # Tốc độ tiến lùi khi giữ R1
